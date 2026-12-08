@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Student Information — Registration</title>
+  <style>
+    :root{font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:#1e293b;background:#f3f6fb}
+    *{box-sizing:border-box}body{margin:0;padding:36px 16px}.wrap{max-width:760px;margin:0 auto}
+    .card{background:white;border:1px solid #dce3ed;border-radius:16px;padding:30px;box-shadow:0 8px 28px #253b5510}
+    h1{margin:0 0 6px;font-size:28px}p.lead{color:#64748b;margin-top:0;margin-bottom:24px}
+    .field{margin:0 0 19px}.field>label,.label{display:block;font-weight:650;margin-bottom:8px}
+    input[type=text],input[type=number],select,textarea{display:block;width:100%;border:1px solid #cbd5e1;border-radius:8px;padding:11px;font:inherit;background:white}
+    input:focus,select:focus,textarea:focus{outline:2px solid #3b82f6;outline-offset:1px}
+    .choices{display:flex;flex-wrap:wrap;gap:12px 22px}.choices>div{display:flex;align-items:center;gap:6px}
+    .choices label{cursor:pointer}.error{color:#b91c1c;font-size:14px;margin:6px 0}
+    .help{color:#64748b;font-size:13px}.btn{background:#2258bb;color:white;border:0;padding:12px 20px;border-radius:8px;font-weight:650;font-size:15px;cursor:pointer}
+    .btn:hover{background:#184698}
+  </style>
+</head>
+<body><main class="wrap"><section class="card">
+  <h1>Student Information</h1>
+  <p class="lead">Complete the registration form below. Fields marked * are required.</p>
+  <form method="post" action="{% url 'students:information' %}" novalidate>
+    {% csrf_token %}
+    {% if form.non_field_errors %}<div class="error">{{ form.non_field_errors }}</div>{% endif %}
+    <div class="field"><label for="{{ form.student_name.id_for_label }}">Student Name *</label>
+      {{ form.student_name }}{% for error in form.student_name.errors %}<p class="error">{{ error }}</p>{% endfor %}</div>
+    <div class="field"><label for="{{ form.student_id.id_for_label }}">Student ID *</label>
+      {{ form.student_id }}{% for error in form.student_id.errors %}<p class="error">{{ error }}</p>{% endfor %}</div>
+    <div class="field"><label for="{{ form.major.id_for_label }}">Major *</label>
+      {{ form.major }}{% for error in form.major.errors %}<p class="error">{{ error }}</p>{% endfor %}</div>
+    <div class="field"><div class="label">Class Standing *</div><div class="choices">{{ form.class_standing }}</div>
+      {% for error in form.class_standing.errors %}<p class="error">{{ error }}</p>{% endfor %}</div>
+    <div class="field"><div class="label">Programming Languages Known</div><div class="choices">{{ form.programming_languages }}</div>
+      {% for error in form.programming_languages.errors %}<p class="error">{{ error }}</p>{% endfor %}</div>
+    <div class="field"><label for="{{ form.graduation_year.id_for_label }}">Expected Graduation Year *</label>
+      {{ form.graduation_year }}{% for error in form.graduation_year.errors %}<p class="error">{{ error }}</p>{% endfor %}</div>
+    <div class="field"><label for="{{ form.comments.id_for_label }}">Comments</label>{{ form.comments }}</div>
+    <button class="btn" type="submit">Submit Student Information</button>
+  </form>
+</section></main></body>
+</html>
